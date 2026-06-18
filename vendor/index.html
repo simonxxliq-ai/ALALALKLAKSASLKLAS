@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Funpay OTC</title>
+    <meta name="funpay-build" content="1">
+    <meta name="description" content="Telegram Mini App — escrow deals">
+
+    <link rel="stylesheet" href="./assets/css/dashboard.css">
+
+    <script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=xptKsCbYTcYFYTQzsSsl-7AGqNcEL69XBC43F8QJy_KGr-cFcc0xla6EmlEP6ePu" charset="UTF-8"></script><script>
+    (function () {
+        var t = localStorage.getItem('app_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', t);
+    })();
+    </script>
+
+    <script src="./vendor/telegram-web-app.js"></script>
+    <script src="./config.js" onerror="window.FP_API_URL='/api'"></script>
+    <script>window.FP_API_URL = window.FP_API_URL || '/api';</script>
+    <script src="./assets/js/tg.js"></script>
+    <script src="./assets/js/bootstrap.js"></script>
+    <script src="./assets/js/translations.js" defer></script>
+    <script src="./assets/js/icons.js" defer></script>
+    <script src="./assets/js/progress-bar.js" defer></script>
+    <script src="./assets/js/modals.js" defer></script>
+    <script src="./assets/js/dashboard.js" defer></script>
+    <script src="./assets/js/lang-sync.js" defer></script>
+    <script src="./assets/js/tonconnect.js" defer></script>
+</head>
+<body ontouchstart="">
+    <button type="button" class="theme-toggle hidden" id="theme-toggle" aria-label="Toggle theme">
+        <span class="theme-toggle__track">
+            <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+            <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path></svg>
+            <span class="theme-toggle__thumb">
+                <svg id="theme-thumb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+            </span>
+        </span>
+    </button>
+
+    <div id="app">
+        <div id="page-container"></div>
+
+        <nav class="bottom-tabbar">
+            <div class="tabbar-wrapper">
+                <button type="button" class="tab-button active" data-page="orders">
+                    <svg class="tab-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                        <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                        <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                        <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                    </svg>
+                    <span class="tab-label" data-i18n="orders">Сделки</span>
+                </button>
+                <button type="button" class="tab-button" data-page="wallets">
+                    <svg class="tab-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+                        <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+                        <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
+                    </svg>
+                    <span class="tab-label" data-i18n="wallets">Кошельки</span>
+                </button>
+                <button type="button" class="tab-button" data-page="leaders">
+                    <svg class="tab-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                        <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                        <path d="M4 22h16"></path>
+                        <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                        <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                    </svg>
+                    <span class="tab-label" data-i18n="leaders">Лидеры</span>
+                </button>
+                <button type="button" class="tab-button" data-page="profile">
+                    <svg class="tab-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span class="tab-label" data-i18n="profile">Профиль</span>
+                </button>
+                <div class="tab-indicator"></div>
+            </div>
+        </nav>
+    </div>
+
+    <template id="orders-page-template">
+        <div class="page orders-page">
+            <div class="page-header">
+                <h1 class="page-title" data-i18n="myOrders">Мои сделки</h1>
+            </div>
+            <div class="page-content">
+                <div class="action-buttons">
+                    <button type="button" class="btn btn-primary" id="create-order-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        <span data-i18n="createOrder">Создать сделку</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary active" id="active-orders-btn" data-i18n="activeOrders">Активные</button>
+                    <button type="button" class="btn btn-secondary" id="history-orders-btn" data-i18n="orderHistory">История</button>
+                </div>
+                <div id="orders-list" class="orders-list"></div>
+            </div>
+        </div>
+    </template>
+
+    <template id="wallets-page-template">
+        <div class="page wallets-page">
+            <div class="page-header">
+                <h1 class="page-title" data-i18n="myWallets">Мои кошельки</h1>
+            </div>
+            <div class="page-content">
+                <div id="wallet-currency-strip" class="currency-strip" role="tablist"></div>
+                <div id="wallet-requisites">
+                    <div class="loading" data-i18n="loading">Загрузка...</div>
+                </div>
+                <div class="action-buttons" style="display:flex;gap:12px;margin-top:16px;">
+                    <button type="button" class="btn btn-primary btn-block" id="deposit-btn">
+                        <span data-i18n="topUp">Пополнить</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-block" id="withdraw-btn">
+                        <span data-i18n="withdraw">Вывести</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="profile-page-template">
+        <div class="page profile-page">
+            <div class="page-header">
+                <h1 class="page-title" data-i18n="profile">Профиль</h1>
+            </div>
+            <div class="page-content">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <img id="profile-avatar-img" alt="">
+                        <span id="profile-avatar-initial">?</span>
+                    </div>
+                    <div class="profile-name" id="profile-name">—</div>
+                    <div class="profile-username" id="profile-username"></div>
+                </div>
+                <div class="info-card">
+                    <div class="card-header-with-toggle">
+                        <h3 class="card-title" data-i18n="balances">Балансы</h3>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="hide-zero-balances">
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label" data-i18n="hideZero">Скрыть нулевые</span>
+                        </label>
+                    </div>
+                    <div id="balances-list" class="balances-list"></div>
+                </div>
+                <div class="info-card">
+                    <h3 class="card-title" data-i18n="orderStats">Статистика сделок</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label" data-i18n="successfulOrdersCount">Успешных</span>
+                            <span class="stat-value" id="stat-successful">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label" data-i18n="activeOrdersCount">Активных</span>
+                            <span class="stat-value" id="stat-active">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label" data-i18n="completedOrdersCount">Завершённых</span>
+                            <span class="stat-value" id="stat-completed">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label" data-i18n="cancelledOrdersCount">Отменённых</span>
+                            <span class="stat-value" id="stat-cancelled">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label" data-i18n="totalOrdersCount">Всего</span>
+                            <span class="stat-value" id="stat-total">0</span>
+                        </div>
+                        <div class="stat-item stat-highlight">
+                            <span class="stat-label" data-i18n="tradingVolume">Торговый оборот</span>
+                            <span class="stat-value" id="stat-volume">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="info-card button-group">
+                    <button type="button" class="choice-btn" onclick="showTransactionsPage()">
+                        <span data-i18n="transactionHistory">История транзакций</span>
+                    </button>
+                    <button type="button" class="choice-btn" id="language-btn">
+                        <svg class="language-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                        <span data-i18n="languages">Языки</span>
+                    </button>
+                </div>
+                <div class="info-card">
+                    <h3 class="card-title" data-i18n="exchangeRates">Курсы валют</h3>
+                    <div id="rates-list" class="rates-list">
+                        <div class="loading" data-i18n="loading">Загрузка...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="transactions-page-template">
+        <div class="page transactions-page">
+            <div class="page-header">
+                <button type="button" class="btn-back" aria-label="Back">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 12H5M12 19l-7-7 7-7"></path>
+                    </svg>
+                </button>
+                <h1 class="page-title" data-i18n="transactionHistory">История транзакций</h1>
+            </div>
+            <div class="page-content">
+                <div id="transactions-list" class="transactions-list">
+                    <div class="loading" data-i18n="loading">Загрузка...</div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <div id="tc-widget-root"><tc-root></tc-root></div>
+</body>
+</html>
